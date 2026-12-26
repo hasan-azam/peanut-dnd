@@ -14,3 +14,18 @@ Display 2.
 3. **Firmware:** screen, buttons and light on the Pico
 4. **Hardware tests:** each build flashed to a real Pico and tested over USB
 5. **Releases:** published to Artifactory from a release tag
+
+## Developing
+
+You need a C++17 compiler, CMake 3.25 or later, Ninja and
+[pre-commit](https://pre-commit.com).
+
+```sh
+pre-commit install                                          # once, after cloning
+
+cmake --preset dev                                          # configure
+cmake --build --preset dev && ctest --preset dev            # build and test
+
+pre-commit run --all-files                                  # formatting
+pre-commit run clang-tidy --all-files --hook-stage manual   # linting
+```
