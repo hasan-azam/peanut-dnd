@@ -26,6 +26,9 @@ pre-commit install                                          # once, after clonin
 cmake --preset dev                                          # configure
 cmake --build --preset dev && ctest --preset dev            # build and test
 
+cmake --preset asan                                         # same, with sanitizers
+cmake --build --preset asan && ctest --preset asan
+
 pre-commit run --all-files                                  # formatting
 pre-commit run clang-tidy --all-files --hook-stage manual   # linting
 ```
