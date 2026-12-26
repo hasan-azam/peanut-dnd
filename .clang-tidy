@@ -1,0 +1,16 @@
+# Checks for likely bugs first, then clarity. Any finding fails the run.
+Checks: >
+  -*,
+  bugprone-*,
+  clang-analyzer-*,
+  misc-*,
+  modernize-*,
+  performance-*,
+  readability-*,
+  -bugprone-easily-swappable-parameters,
+  -misc-include-cleaner,
+  -modernize-use-trailing-return-type,
+  -readability-identifier-length,
+  -readability-magic-numbers
+WarningsAsErrors: "*"
+HeaderFilterRegex: "/core/(include|src|tests)/"

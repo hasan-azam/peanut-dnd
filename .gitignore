@@ -1,0 +1,13 @@
+docs/
+
+# Build output
+build/
+
+# OS and editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Personal agent settings
+CLAUDE.local.md
+.claude/settings.local.json

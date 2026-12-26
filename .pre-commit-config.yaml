@@ -1,0 +1,34 @@
+# Runs on every commit once you have run: pre-commit install
+minimum_pre_commit_version: "3.2.0"
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+
+  - repo: https://github.com/pre-commit/mirrors-clang-format
+    rev: v23.1.8
+    hooks:
+      - id: clang-format
+        types_or: [c, c++]
+
+  # Slower, and needs a configured build, so it only runs when asked:
+  #   pre-commit run clang-tidy --all-files --hook-stage manual
+  - repo: local
+    hooks:
+      - id: clang-tidy
+        name: clang-tidy
+        entry: scripts/clang-tidy.sh
+        language: python
+        additional_dependencies: [clang-tidy==23.1.8]
+        files: ^core/.*\.cpp$
+        stages: [manual]
+        require_serial: true
